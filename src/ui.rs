@@ -154,7 +154,7 @@ impl Editor {
     /// Returns Some(rule) when the user confirms a valid rule, Some(None)-like via `done` for cancel.
     fn show(&mut self, ctx: &egui::Context) -> (bool, Option<Rule>) {
         let mut result = (false, None);
-        let modal = Modal::new(Id::new("rule-editor"))
+        let modal = Modal::new(Id::unique("rule-editor"))
             .frame(Frame::new().fill(CARD).stroke(Stroke::new(1.0, BORDER)).corner_radius(12).inner_margin(Margin::same(18)))
             .show(ctx, |ui| {
                 ui.set_width(540.0);
